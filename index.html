@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction Speed Challenge</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+}
+
+#circle{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:red;
+    margin:20px auto;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.score{
+    font-size:24px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>⚡ Reaction Speed Challenge</h1>
+    <p>Wait until the circle turns GREEN, then tap it!</p>
+
+    <div id="circle"></div>
+
+    <button onclick="startGame()">Start Game</button>
+
+    <div class="score" id="result">
+        Best Time: --
+    </div>
+</div>
+
+<script>
+let startTime;
+
+function startGame(){
+    const circle=document.getElementById("circle");
+    const result=document.getElementById("result");
+
+    circle.style.background="red";
+    result.innerHTML="Wait...";
+
+    let delay=Math.random()*4000+1000;
+
+    setTimeout(()=>{
+        circle.style.background="lime";
+        startTime=new Date().getTime();
+
+        circle.onclick=function(){
+            let endTime=new Date().getTime();
+            let reaction=endTime-startTime;
+
+            result.innerHTML=
+            "⚡ Your Reaction: "+reaction+" ms";
+        };
+    },delay);
+}
+</script>
+
+</body>
+</html>
